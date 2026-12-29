@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>AI競馬コックピット 説明書</title>
+<style>
+body{margin:0;background:#fff;color:#222;font:16px/1.8 "Yu Gothic UI",Meiryo,sans-serif}
+main{max-width:820px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:21px;margin:44px 0 10px;padding-bottom:4px;border-bottom:2px solid #2f5fc4}h3{font-size:17px;margin:24px 0 6px}
+img{width:100%;border:1px solid #ccc}table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid #ccc;padding:6px 10px;text-align:left;vertical-align:top}th{background:#f1f1ea}
+code{background:#f1f1ea;padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}.box{background:#fff6e5;border:1px solid #e5c98a;padding:10px 16px;margin:14px 0}.v{color:#666}
+@media print{main{max-width:none;padding:0}h2{break-after:avoid}img,table,.box{break-inside:avoid}}
+</style></head><body><main>
+<p><a href="./">紹介ページへ戻る</a></p>
+<h1>AI競馬コックピット</h1><p class="v">バージョン 1.0.0</p>
+<p>出馬表、オッズ、馬場、発走時刻、買い目を1画面にまとめるソフトです。お使いのAIに渡すデータを書き出し、AIの回答を買い目として取り込めます。</p>
+<img src="screen.jpg" alt="メイン画面。左に出馬表、中央に映像とコース図、右に買い目が並ぶ。">
+<p class="v">画面の馬名と数字は、すべて架空のものです。</p>
+<div class="box"><b>お願い</b><br>予想が当たることを保証するものではありません。馬券は20歳になってから、無理のない金額で楽しんでください。購入の内容は、必ずIPATの画面でご自分で確かめてください。</div>
+
+<h2>1. 必要なもの</h2>
+<table><tr><th>パソコン</th><td>Windows 10（1809以降）かWindows 11。画面は1920×1080以上がおすすめです。</td></tr>
+<tr><th>JRA-VAN データラボ</th><td>会員登録と利用キー、JV-Linkが必要です。<a href="https://jra-van.jp/dlb/">jra-van.jp/dlb</a> から入れてください。</td></tr>
+<tr><th>WebView2ランタイム</th><td>ふつうはWindowsに入っています。ないときは起動時にお知らせします。</td></tr>
+<tr><th>AI</th><td>ChatGPT、Claude、Geminiなど、普段お使いのもの。なくても、出馬表や自分の買い目は使えます。</td></tr></table>
+
+<h2>2. 初めて開くとき</h2>
+<ol><li>スタートメニューの「AI競馬コックピット」を開きます。</li>
+<li>Windowsに通信を許可するか聞かれたら、「プライベート ネットワーク」だけを許可します。スマホで見ないなら、許可しなくてもかまいません。</li>
+<li>画面の中央に案内が出ます。「直近1か月分を取り込む」か「1年分を取り込む」を選びます。</li>
+<li>取り込みが終わると、出馬表が出ます。次からは、増えた分だけを自動で取り込みます。</li></ol>
+<p>利用キーが未設定のときは「JV-Linkの設定を開く」を押し、開いた画面に入れてください。JV-Linkの「データを保存する」もオンにします。利用キーはJV-Linkが管理し、このソフトは受け取りません。</p>
+<p>先に動きを見たいときは、スタートメニューの「AI競馬コックピット（見本）」を開きます。架空のデータで試せます。</p>
+
+<h2>3. 画面の使い方</h2>
+<ul><li><b>レースを選ぶ：</b>上の一覧でレース番号を押します。</li>
+<li><b>画面を変える：</b>右上の「画面を選ぶ」から、4つの並びを選べます。</li>
+<li><b>自分の印とメモ：</b>出馬表の「自分」と「メモ」の「＋」を押します。</li>
+<li><b>単勝が光る：</b>3%以上動いた馬です。赤は下がった馬、青は上がった馬です。</li>
+<li><b>映像：</b>JRA公式YouTubeを小窓で開きます。映像は実際より遅れます。</li></ul>
+
+<h2>4. AIに予想してもらう</h2>
+<ol><li>右の「AIに聞く」から、使うAIを押します。</li><li>「AI用データをコピー」を押し、お使いのAIに貼り付けて送ります。</li><li>AIの回答をまるごとコピーし、コックピットに貼り付けて「取り込む」を押します。</li><li>買い目が未チェックで並びます。買うものだけにチェックを入れます。</li></ol>
+<div class="box">JRA-VANの規約により、競馬データを渡せるのは、<b>入力した内容をAIの学習に使わない設定</b>にしたAIだけです。設定できないAIには渡さないでください。中継の映像をAIに渡すことと、録画は禁止されています。</div>
+<h3>AI用の2つのファイル</h3>
+<p>スタートメニューの「AI用ファイルのフォルダ」に入っています。メモ帳で書き換えられます。書き換えたら、コックピットを開き直してください。</p>
+<table><tr><th>ファイル</th><th>役割</th></tr>
+<tr><td><code>予想ルール.md</code></td><td>「AI用データをコピー」で、データの前に付く文です。「穴馬を重視する」など、好みを書き足せます。<b>「答え方」と「買い方」の部分は変えないでください。</b>変えると回答を取り込めなくなります。</td></tr>
+<tr><td><code>リンク関数の仕様.md</code></td><td>馬名やレース名を押したときに、好きなサイトを開く設定をAIに作ってもらうための文です。「設定」で「自分で設定」を選ぶと使えます。</td></tr></table>
+<p>元に戻したいときは、そのファイルを消して開き直すと、標準の内容で作り直します。書き換えたファイルは、新しい版を入れても残ります。</p>
+<h3>AIをソフトの中で動かす</h3>
+<p>Claude CodeなどのコマンドがPCに入っていれば、「AIの登録・変更」で登録し、画面の中で動かせます。初めて動かす前に、コマンドの内容を表示して確かめます。</p>
+
+<h2>5. IPATで買う</h2>
+<ol><li>「チェックした買い目の確認へ」を押し、内容と合計を確かめます。</li>
+<li>「IPATを開く」を押すと、普段のブラウザで公式のIPATが開きます。ログインして、買い目を入れます。</li>
+<li>合計金額の入力と購入は、ご自分で行います。</li><li>購入できたかは、IPATの「投票照会」で必ず確かめてください。</li><li>コックピットの「IPATで購入した（記録する）」を押すと、1日の上限の計算に入ります。</li></ol>
+
+<h2>6. スマホで見る</h2>
+<p>ご自分のPCの画面を、ご自分のスマホで見る機能です。PCとコックピットは開いたままにします。</p>
+<ol><li>PCの右下の「設定」を開きます。</li><li>「家の中」のQRコードを、スマホのカメラで読みます。スマホは家のWi-Fiにつないでおきます。</li><li>開いた画面をブックマークします。30日たつと、もう一度QRコードを読む必要があります。</li></ol>
+<p>外出先で見るには、PCとスマホの両方にTailscale（無料で使えるアプリ）を入れ、同じアカウントでログインします。設定に「外出先」のQRコードが出ます。</p>
+<div class="box"><b>ご本人だけで使ってください。</b>QRコードとアドレスを人に見せないでください。JRA-VANの規約で、データをほかの人が使えるようにすることは禁じられています。ルーターのポート開放など、インターネットに公開する設定も使わないでください。</div>
+<p>使わないときは、設定の「スマホでも見る」を外し、コックピットを開き直します。</p>
+
+<h2>7. データの扱い</h2>
+<ul><li>競馬データは、ご本人のJV-Linkと利用キーで取得します。</li><li>競馬データや利用状況を、作者へ送ることはありません。</li><li>買い目、印、設定は、このPCの <code>%LOCALAPPDATA%\KeibaCockpit</code> に保存します。人に渡さないでください。</li></ul>
+<table><tr><th>通信する相手</th><th>何のため</th><th>止め方</th></tr>
+<tr><td>JRA-VAN（JV-Link）</td><td>競馬データの取得</td><td>設定</td></tr>
+<tr><td>Open-Meteo、気象庁</td><td>競馬場の風と気温。競馬場の場所か観測所の番号を送ります</td><td>設定</td></tr>
+<tr><td>YouTube、IPAT、netkeiba、JRA</td><td>押したときだけページを開きます</td><td>押さなければ通信しません</td></tr>
+<tr><td>keiba-cockpit.github.io</td><td>新しい版が出ているかの確認</td><td>設定</td></tr>
+</table>
+
+<h2>8. 困ったとき</h2>
+<table><tr><th>症状</th><th>確かめること</th></tr>
+<tr><td>「JV-Linkが入っていません」</td><td>JRA-VAN データラボのページからJV-Link（32ビット版）を入れます。</td></tr>
+<tr><td>「利用キーを確かめてください」</td><td>「JV-Linkの設定を開く」から、利用キーを入れ直します。</td></tr>
+<tr><td>右上に「未保存○件を取得」と出る</td><td>まとめて取り込む分があります。時間のあるときに押してください。</td></tr>
+<tr><td>AIの回答を取り込めない</td><td>回答の最初から最後までを貼ったか、別のレースの回答でないかを確かめます。</td></tr>
+<tr><td>スマホで開かない</td><td>同じWi-Fiか、PCがスリープしていないかを確かめます。Windowsの通信の許可で「プライベート ネットワーク」を選んだかも見てください。</td></tr>
+<tr><td>「すでに開いています」</td><td>別の窓で開いています。見つからなければ、PCを再起動します。</td></tr></table>
+
+<h2>9. 消し方</h2>
+<p>Windowsの「設定」→「アプリ」→「AI競馬コックピット」からアンインストールします。途中で、買い目や設定も消すかを選べます。JV-Linkと、JV-Linkが保存した競馬データは消えません。</p>
+
+<h2>10. 問い合わせ先</h2>
+<p>hearthf05@gmail.com</p>
+<p>バージョン、Windowsの版、画面に出た文を書き添えてください。利用キー、IPATの番号、暗証番号は書かないでください。</p>
+<p class="v">使っている部品と資料の出典は、「<a href="libraries.txt">使用ライブラリ</a>」にあります。</p>
+</main></body></html>
